@@ -1,0 +1,1 @@
+Testing Strategy (unit + bounded integration + required CD smoke tests)
