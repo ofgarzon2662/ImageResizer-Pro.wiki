@@ -3,7 +3,7 @@
 - [[Scope, Non‐Goals, and Definition of Done]]
 - [[User Stories and Acceptance Criteria]]
 - [[Architecture and System Flows]]
-- [[Contracts (API endpoints SQS message schema; what it gets returns)]]
+- [[Contracts, API End Points, and SQS Message schema]]
 - [[Data Model and State Machine (DynamoDB item transitions)]]
 - [[DevOps and Infrastructure (Terraform, CI/CD, deployments)]]
 - [[Testing Strategy (unit + bounded integration + smoke tests)]]
