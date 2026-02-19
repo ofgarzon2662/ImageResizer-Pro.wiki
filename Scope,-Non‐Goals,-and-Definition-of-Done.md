@@ -137,3 +137,9 @@ If any of the following happens, we **do not expand scope**—we cut or defer:
 
 **Feature Freeze Rule:** After Week 4, no new product features are added.  
 Weeks 5–6 are only for: Blue/Green demos, dashboards, runbooks, and demo packaging.
+
+## 5) Optional Nice-to-haves if time permits:
+
+- Scaling the worker based on number of queued requests (up and down).
+- Canary-style traffic shifting profile documented (e.g., 10% → 50% → 100%) and used in demo.
+- Synthetic “chaos toggle” (CHAOS_MODE) to inject latency/5xx for demo (kept off by default).
