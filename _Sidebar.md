@@ -4,11 +4,11 @@
 - [[User Stories and Acceptance Criteria]]
 - [[Architecture and System Flows]]
 - [[Contracts, API End Points, and SQS Message schema]]
-- [[Data Model and State Machine (DynamoDB item transitions)]]
-- [[DevOps and Infrastructure (Terraform, CI/CD, deployments)]]
-- [[Testing Strategy (unit + bounded integration + smoke tests)]]
-- [[Observability and Operations (metrics, dashboards, alarms)]]
-- [[Demo Script (5–10 min walkthrough)]]
+- [[Data Model and State Machine]]
+- [[DevOps and Infrastructure]]
+- [[Testing Strategy]]
+- [[Observability and Operations]]
+- [[Demo Script]]
 
 ---
 
