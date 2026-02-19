@@ -1,13 +1,13 @@
 ## Documentation
 - [[Home]]
-- [[Architecture and System Flows]]
+- [[Scope, Non-Goals, and Definition of Done]]
+- [[User Stories and Acceptance Criteria]]
+- [[Architecture and System Flows (components + upload→job→process→download)]]
 - [[Contracts (API endpoints, SQS messages, events)]]
 - [[Data Model and State Machine (DynamoDB item transitions)]]
 - [[DevOps and Infrastructure (Terraform, CI/CD, deployments)]]
-- [[Observability and Operations (metrics, dashboards, alarms)]]
 - [[Testing Strategy (unit + bounded integration + smoke tests)]]
-- [[User Stories and Acceptance Criteria]]
-- [[Scope, Non-Goals, and Definition of Done]]
+- [[Observability and Operations (metrics, dashboards, alarms)]]
 - [[Demo Script (5–10 min walkthrough)]]
 
 ---
