@@ -67,7 +67,7 @@ Hard limits (to avoid scope creep):
 
 ### 2.2 Platform complexity NOT included
 - No multi-environment matrix (no dev/stage/prod). **One environment** is enough.
-- No complex networking (no custom VPC/NAT/PrivateLink). Default VPC is acceptable.
+- No complex networking (no custom VPC/NAT/PrivateLink). Default VPC is acceptable. For production: custom VPC + private subnets + VPC endpoints.
 - No worker Blue/Green required (rolling deploy is fine).
 - No autoscaling “perfect tuning” effort (optional basic scaling only if trivial).
 - No heavy “chaos engineering platform” or service mesh.
