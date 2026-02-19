@@ -1,0 +1,1 @@
+Architecture and System Flows (components + upload→job→process→download)
