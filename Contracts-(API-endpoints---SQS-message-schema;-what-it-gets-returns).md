@@ -1,0 +1,1 @@
+Contracts (API endpoints + SQS message schema; what it gets/returns)
