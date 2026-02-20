@@ -30,7 +30,7 @@ Everything else (job schema, status model, endpoints) stays the same.
   "name": "thumb",
   "width": 200,
   "format": "webp"
-}```
+}
 
 ## Rules (validated by API):
 
