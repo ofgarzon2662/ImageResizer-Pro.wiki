@@ -30,4 +30,40 @@ Everything else (job schema, status model, endpoints) stays the same.
   "name": "thumb",
   "width": 200,
   "format": "webp"
-}
+}```
+
+## Rules (validated by API):
+
+- name: required, unique within a job
+
+- width: integer, 64–2048
+
+- format: one of jpeg | png | webp
+
+- max variants per job: 5
+
+### 1.2 Job status (state machine)
+One of:
+- `CREATED`
+- `QUEUED`
+- `RUNNING`
+- `DONE`
+- `FAILED`
+
+---
+
+## 2) Error format (standard)
+
+All 4xx/5xx responses use:
+```json
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Human-readable summary",
+    "details": {
+      "field": "variants[0].width",
+      "reason": "must be between 64 and 2048"
+    }
+  }
+}```
+
