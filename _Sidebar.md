@@ -14,8 +14,6 @@
 
 ## Sprints (Syllabus / Build Plan)
 - [[Sprint 0 — Repo, local dev, and scaffolding]]
-  - [[Sprint 0 — Definition of Done]]
-  - [[Sprint 0 — Local run (API + worker + localstack)]]
 
 - [[Sprint 1 — IaC baseline (Terraform)]]
   - [[Sprint 1 — Networking, ECS cluster, ECR, IAM]]
