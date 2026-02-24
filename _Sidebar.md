@@ -16,12 +16,12 @@
 
 - [[Sprint 0 — Repo, local dev, and scaffolding ‐ Week 1]]
 
-- [[Sprint 1 — Local MVP + CI Discipline (Weeks 2–3)]]
-  - [[Sprint 1 — Local stack (Docker Compose + MinIO + local queue)]]
-  - [[Sprint 1 — Local API contracts (uploads → jobs → status → downloads)]]
-  - [[Sprint 1 — Worker pipeline (download → process → upload) — local]]
-  - [[Sprint 1 — PR CI pipeline (lint + unit tests + docker build)]]
-  - [[Sprint 1 — Postman collection (local) + minimal /metrics]]
+- [[Sprint 1 — Local MVP + CI Discipline - Weeks 2–3]]
+  - [[Sprint 1 — Local stack: Docker Compose + MinIO + local queue]]
+  - [[Sprint 1 — Local API contracts: uploads → jobs → status → downloads]]
+  - [[Sprint 1 — Worker pipeline: download → process → upload — local]]
+  - [[Sprint 1 — PR CI pipeline: lint + unit tests + docker build]]
+  - [[Sprint 1 — Postman collection: local) + minimal /metrics]]
 
 - [[Sprint 2 — Cloud Core + Blue/Green Early (Weeks 4–5)]]
   - [[Sprint 2 — Terraform baseline (ECR, ECS, ALB, IAM, logs)]]
