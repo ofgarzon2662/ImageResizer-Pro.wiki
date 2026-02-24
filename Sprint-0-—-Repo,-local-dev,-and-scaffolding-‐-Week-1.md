@@ -80,7 +80,7 @@ Sprint 0 is **planning + scaffolding only**.
 
 ---
 
-## 5) Sprint Checklist (copy/paste)
+## 5) Sprint Checklist
 
 ### Wiki
 - [ ] Scope / Non-goals / DoD page finalized
@@ -113,3 +113,62 @@ Sprint 0 is **planning + scaffolding only**.
 - Screenshot: Wiki sidebar showing the key pages
 - Screenshot: GitHub Actions PR checks passing (green)
 - Screenshot: local compose running (terminal output) and a successful `/healthz` call
+
+## 7) Architectural Diagrams required
+
+Sprint 0 requires **four** diagrams. Keep them simple (boxes + arrows). No over-detail.
+
+### 7.1 System Context Diagram (C4 – Level 1)
+Must show:
+- Actor: **User / Client** (Postman/CLI/UI)
+- System: **ImageResizer-Pro**
+- External dependencies (cloud view): **S3**, **SQS**, **DynamoDB**
+- High-level intent: “upload → job → variants → download”
+
+### 7.2 Container Diagram (C4 – Level 2) — Local + Cloud
+Must show the main runtime components and how they connect.
+
+**Local view**
+- API (FastAPI)
+- Worker (Python)
+- Object storage: **MinIO**
+- Queue: **Redis**
+- Job store: **SQLite or in-memory**
+
+**Cloud view**
+- API (ECS Fargate behind ALB)
+- Worker (ECS Fargate)
+- Object storage: **S3 input/output**
+- Queue: **SQS + DLQ**
+- Job store: **DynamoDB**
+
+Include arrows for:
+- upload URL generation
+- direct upload to storage
+- job creation → queue enqueue
+- worker consumption → processing → output upload
+- status polling + downloads
+
+### 7.3 Sequence Diagram — Happy Path (End-to-End)
+Must include these interactions in order:
+1. Client → API: `POST /v1/uploads`
+2. Client → Storage: `PUT uploadUrl` (direct upload)
+3. Client → API: `POST /v1/jobs`
+4. API → Queue: enqueue job message
+5. Worker → Queue: consume message
+6. Worker → Storage: download input
+7. Worker → Storage: upload outputs
+8. Worker → Job store: update status + output keys
+9. Client → API: poll `GET /v1/jobs/{jobId}`
+10. Client → API: `GET /v1/jobs/{jobId}/downloads`
+
+### 7.4 State Machine Diagram — Job Lifecycle
+Must include:
+- States: `CREATED → QUEUED → RUNNING → DONE` or `FAILED`
+- Who transitions each step:
+  - API: `CREATED → QUEUED`
+  - Worker: `QUEUED → RUNNING → DONE/FAILED`
+- Note: no other transitions are valid
+
+**Optional (not required in Sprint 0):**
+- Deployment diagram (ALB + ECS + CodeDeploy Blue/Green target groups). Defer to Sprint 2.
