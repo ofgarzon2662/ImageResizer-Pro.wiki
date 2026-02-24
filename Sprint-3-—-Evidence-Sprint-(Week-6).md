@@ -42,11 +42,11 @@ Create a dashboard with **6–8 panels max**:
 3. API p95 latency
 
 **Worker + queue**
-4. Jobs created vs jobs completed
-5. Worker job processing p95
-6. Queue depth (messages visible)
-7. DLQ messages visible (optional panel)
-8. Oldest message age (optional panel)
+1. Jobs created vs jobs completed
+2. Worker job processing p95
+3. Queue depth (messages visible)
+4. DLQ messages visible (optional panel)
+5. Oldest message age (optional panel)
 
 Export dashboard JSON into repo:
 - `docs/grafana/imageresizer-dashboard.json`
