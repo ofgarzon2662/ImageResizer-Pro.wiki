@@ -14,7 +14,7 @@
 
 ## Sprints (Syllabus / Build Plan)
 
-- [[Sprint 0 — Repo, local dev, and scaffolding]]
+- [[Sprint 0 — Repo, local dev, and scaffolding - Week 1]]
 
 - [[Sprint 1 — Local MVP + CI Discipline (Weeks 2–3)]]
   - [[Sprint 1 — Local stack (Docker Compose + MinIO + local queue)]]
