@@ -69,10 +69,10 @@ Optional (nice-to-have):
 3. **API latency** (p95)
 
 **Worker + queue panels**
-4. **Jobs created vs jobs completed** (two lines)
-5. **Job processing p95 duration**
-6. **Queue depth** (ApproximateNumberOfMessagesVisible)
-7. (Optional) **Age of oldest message**
+1. **Jobs created vs jobs completed** (two lines)
+2. **Job processing p95 duration**
+3. **Queue depth** (ApproximateNumberOfMessagesVisible)
+4. (Optional) **Age of oldest message**
 
 > Keep the dashboard small: 6–8 panels max.
 
