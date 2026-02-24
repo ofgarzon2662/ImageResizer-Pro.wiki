@@ -16,7 +16,7 @@
 
 - [[Sprint 0 — Repo, local dev, and scaffolding ‐ Week 1]]
 
-- [[Sprint 1 — Local MVP CI Discipline — Weeks 2–3]]
+- [[Sprint 1 — Local MVP   CI Discipline —  Weeks 2–3]]
 
 - [[Sprint 2 — Cloud Core + Blue/Green Early (Weeks 4–5)]]
   - [[Sprint 2 — Terraform baseline (ECR, ECS, ALB, IAM, logs)]]
