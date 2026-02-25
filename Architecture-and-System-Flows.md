@@ -182,7 +182,8 @@ end
 %% =========================
 rect rgb(255, 245, 245)
 note over W,DB: Failure path (example)\n- If download/processing/upload fails:\n  - W updates job status=FAILED\n  - (cloud later) message retries then DLQ\nLocal: decide retry policy in worker (bounded)
-end```
+end
+```
 
 ## 6) State Machine Diagram
 ![State Machine Diagram](https://github.com/user-attachments/assets/b31570b1-9a6d-4b4f-aec0-e0f53b4d3b03)
@@ -229,3 +230,5 @@ stateDiagram-v2
       Error field populated
     end note
 ```
+
+State transitions are persisted in the job store on every transition. API owns CREATED→QUEUED; Worker owns QUEUED→RUNNING→DONE/FAILED.
