@@ -92,3 +92,8 @@ It exists to validate:
 - async processing model
 - direct-to-storage upload/download pattern
 - job state machine behavior
+
+## 5) Sequence Diagram
+![AWS Control Plane Wallet-2026-02-25-000258](https://github.com/user-attachments/assets/5a7a9988-b7b2-4941-b108-ee59093b8291)
+
+
