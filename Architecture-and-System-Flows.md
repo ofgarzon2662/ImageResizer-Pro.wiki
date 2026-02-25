@@ -183,3 +183,49 @@ end
 rect rgb(255, 245, 245)
 note over W,DB: Failure path (example)\n- If download/processing/upload fails:\n  - W updates job status=FAILED\n  - (cloud later) message retries then DLQ\nLocal: decide retry policy in worker (bounded)
 end```
+
+## 6) State Machine Diagram
+![State Machine Diagram](https://github.com/user-attachments/assets/b31570b1-9a6d-4b4f-aec0-e0f53b4d3b03)
+
+```
+stateDiagram-v2
+    [*] --> CREATED: API creates job record
+
+    CREATED --> QUEUED: API enqueues message\n(only if enqueue succeeds)
+
+    QUEUED --> RUNNING: Worker starts processing\n(consume queue message)
+
+    RUNNING --> DONE: Worker finishes all variants\n(outputs uploaded, job updated)
+
+    RUNNING --> FAILED: Worker hits non-retryable error\n(or retries exhausted)
+
+    QUEUED --> FAILED: Worker cannot start / input missing\n(unrecoverable)
+
+    DONE --> [*]
+    FAILED --> [*]
+
+    note right of CREATED
+      Owner: API
+      Job exists but not yet queued
+    end note
+
+    note right of QUEUED
+      Owner: API set QUEUED
+      Worker may start next
+    end note
+
+    note right of RUNNING
+      Owner: Worker
+      May update per-variant status/outputKey
+    end note
+
+    note right of DONE
+      Terminal state
+      Downloads endpoint returns URLs
+    end note
+
+    note right of FAILED
+      Terminal state
+      Error field populated
+    end note
+```
