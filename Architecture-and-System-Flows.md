@@ -96,7 +96,8 @@ It exists to validate:
 ## 5) Sequence Diagram
 ![AWS Control Plane Wallet-2026-02-25-000258](https://github.com/user-attachments/assets/5a7a9988-b7b2-4941-b108-ee59093b8291)
 
-`sequenceDiagram
+```
+sequenceDiagram
 autonumber
 actor C as Client (Postman/CLI/UI)
 participant API as API (FastAPI)
@@ -181,4 +182,4 @@ end
 %% =========================
 rect rgb(255, 245, 245)
 note over W,DB: Failure path (example)\n- If download/processing/upload fails:\n  - W updates job status=FAILED\n  - (cloud later) message retries then DLQ\nLocal: decide retry policy in worker (bounded)
-end`
+end```
