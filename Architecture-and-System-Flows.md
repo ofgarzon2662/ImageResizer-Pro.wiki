@@ -96,4 +96,89 @@ It exists to validate:
 ## 5) Sequence Diagram
 ![AWS Control Plane Wallet-2026-02-25-000258](https://github.com/user-attachments/assets/5a7a9988-b7b2-4941-b108-ee59093b8291)
 
+`sequenceDiagram
+autonumber
+actor C as Client (Postman/CLI/UI)
+participant API as API (FastAPI)
+participant DB as Job Store (SQLite/Postgres)
+participant Q as Redis Queue
+participant S3 as MinIO (S3-compatible)
+participant W as Worker
 
+%% =========================
+%% Upload + Job creation
+%% =========================
+C->>API: POST /v1/uploads\n{contentType, fileName}
+API->>S3: Create pre-signed PUT URL\n(no bytes)
+S3-->>API: uploadUrl + inputKey + expiresIn
+API-->>C: 200 {uploadUrl, inputKey, expiresInSeconds}
+
+C->>S3: PUT uploadUrl\n(binary image bytes)\nContent-Type: image/*
+S3-->>C: 200 OK (uploaded)
+
+C->>API: POST /v1/jobs\n{inputKey, variants[]}\n(+ Idempotency-Key optional)
+API->>API: Validate request\n- variants <= 5\n- width 64..2048\n- format in {jpeg,png,webp}\n- unique variant names
+API->>DB: INSERT job item\nstatus=CREATED\nstore inputKey, variants\ncreatedAt/updatedAt
+DB-->>API: OK
+
+API->>Q: ENQUEUE message\n{jobId, inputKey, variants[], outputPrefix}
+Q-->>API: OK
+API->>DB: UPDATE job\nstatus=QUEUED\nupdatedAt=now
+DB-->>API: OK
+API-->>C: 201 {jobId, status=QUEUED, createdAt}
+
+%% =========================
+%% Worker processing
+%% =========================
+W->>Q: DEQUEUE message
+Q-->>W: {jobId, inputKey, variants[], outputPrefix}
+
+W->>DB: UPDATE job\nstatus=RUNNING\nupdatedAt=now
+DB-->>W: OK
+
+W->>S3: GET object (inputKey)\n(download input bytes)
+S3-->>W: 200 (image bytes)
+
+loop For each variant in variants[]
+  W->>W: Resize + convert\n(Pillow)\n{name,width,format}
+  W->>S3: PUT output object\noutputs/<jobId>/<name>.<format>
+  S3-->>W: 200 OK
+  W->>DB: UPDATE job variant\nvariant.status=DONE\nvariant.outputKey=...
+  DB-->>W: OK
+end
+
+W->>DB: UPDATE job\nstatus=DONE\nupdatedAt=now
+DB-->>W: OK
+
+%% =========================
+%% Client polling + downloads
+%% =========================
+loop Poll until DONE/FAILED (time-bounded)
+  C->>API: GET /v1/jobs/{jobId}
+  API->>DB: SELECT job by jobId
+  DB-->>API: job item (status + variants)
+  API-->>C: 200 job status payload
+end
+
+C->>API: GET /v1/jobs/{jobId}/downloads
+API->>DB: SELECT job outputs\n(variant outputKey list)
+DB-->>API: outputKeys for DONE variants
+
+loop For each completed variant
+  API->>S3: Create pre-signed GET URL\n(for outputKey)\n(no bytes)
+  S3-->>API: downloadUrl + expiresIn
+end
+
+API-->>C: 200 {downloads:[{name,format,url,expiresInSeconds},...]}
+
+loop Download each result (optional)
+  C->>S3: GET downloadUrl\n(binary output)
+  S3-->>C: 200 (resized image bytes)
+end
+
+%% =========================
+%% Failure paths (documented but not executed here)
+%% =========================
+rect rgb(255, 245, 245)
+note over W,DB: Failure path (example)\n- If download/processing/upload fails:\n  - W updates job status=FAILED\n  - (cloud later) message retries then DLQ\nLocal: decide retry policy in worker (bounded)
+end`
